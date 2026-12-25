@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600&display=swap");
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--ink:45 22 80;--bg:247 244 255;--card:255 255 255;--pink:200 30 100;--leaf:28 112 68;--sun:255 197 49;--on:255 255 255;color-scheme:light}
+:root[data-theme="dark"]{--ink:243 236 255;--bg:23 13 43;--card:38 23 68;--pink:255 111 168;--leaf:111 209 155;--on:35 10 40;color-scheme:dark}
+body{@apply bg-petal text-plum font-sans antialiased transition-colors}
+h1,h2,h3{@apply font-display}
+a,button,summary{@apply transition}
+:focus-visible{outline:3px solid rgb(var(--pink));outline-offset:2px}
+.stem{height:8px;background:repeating-linear-gradient(115deg,rgb(var(--pink)) 0 8px,rgb(var(--sun)) 8px 16px,rgb(var(--leaf)) 16px 24px)}
+@layer components{
+.btn{@apply rounded-full bg-pink px-6 py-2.5 font-semibold shadow-lg shadow-pink/30 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50;color:rgb(var(--on))}
+.field{@apply w-full rounded-2xl border border-plum/20 bg-card px-4 py-2.5 focus:border-pink}
+.zoom{@apply overflow-hidden rounded-[2rem] bg-pink/10}
+.zoom>img{@apply transition duration-500}
+a:hover .zoom>img{@apply scale-105}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main select,main input[type=number],main input[type=date]{@apply rounded-xl border border-plum/20 bg-card px-3 py-2}
+main input[type=checkbox]{accent-color:rgb(var(--pink));@apply h-4 w-4 align-middle}
+main input[type=file]{@apply max-w-full text-sm}
+img{max-width:100%}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+html{scroll-behavior:smooth}
+main>*{animation:rise .35s ease-out both}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main>*{animation:none}}
