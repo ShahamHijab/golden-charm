@@ -15,7 +15,7 @@ const S = {
   banners: { add: 1, del: 1, f: { title: "text", image_url: "image", link: "text", starts: "date", ends: "date", active: "bool" } },
   sections: { t: "homepage_sections", add: 1, del: 1, f: { kind: ["headline", "banners", "categories", "featured", "new", "products", "gallery", "text"], title: "text", body: "text", position: "number", visible: "bool" } },
   gallery: { add: 1, del: 1, f: { image_url: "image", caption: "text", position: "number", visible: "bool" } },
-  bouquet: { t: "bouquet_parts", add: 1, del: 1, f: { name: "text", kind: ["Flower", "Wrapping"], price: "money", image_url: "image", active: "bool" } },
+  bouquet: { t: "bouquet_parts", add: 1, del: 1, f: { name: "text", kind: ["Wrapping"], price: "money", image_url: "image", active: "bool" } },
 };
 export default function Section() {
   const { section } = useParams(), c = S[section], table = c?.t || section;

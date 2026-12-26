@@ -8,7 +8,7 @@ import Flower from "../components/flower";
 import { useSettings } from "../components/info";
 function Grid({ list }) {
   return (<div className="flex flex-wrap justify-center gap-4 md:gap-6">{list.map((p) => (<Link key={p.id} href={`/product/${p.slug}`} className="relative block w-[calc(50%-0.5rem)] sm:w-56 lg:w-64"><Heart id={p.id} className="absolute right-2 top-2 z-10" />
-    <div className="zoom aspect-square">{p.image_url && <img src={img(p.image_url, 500)} loading="lazy" decoding="async" alt={p.name} className="h-full w-full object-cover" />}</div>
+    <div className="zoom">{p.image_url && <img src={img(p.image_url, 500)} loading="lazy" decoding="async" alt={p.name} />}</div>
     <h3 className="mt-3 text-center text-xl font-semibold">{p.name}</h3><p className="text-center text-pink">{rs(p.price)}</p></Link>))}</div>);
 }
 export default function Home() {

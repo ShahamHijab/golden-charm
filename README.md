@@ -53,3 +53,6 @@ Run `supabase/011_inventory.sql`, then open Admin > Inventory.
 ## Not built yet
 Online payment gateways, WhatsApp notifications,
 multiple images per product, rate limiting and Cloudflare deployment.
+
+Run `supabase/012_product_images.sql` to allow several photos per product.
+Run `supabase/013_bouquets.sql` for the new bouquet builder.
