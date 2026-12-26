@@ -5,20 +5,17 @@ import { db } from "../../../lib/store";
 import { notify } from "../../../lib/notify";
 import { upload } from "../../../lib/upload";
 // field types: text, number, money (entered in Rs.), bool, json, image, date, or a list of choices
+const TITLE = { coupons: "Discounts", shipping: "Delivery fees", bouquet: "Bouquet builder", sections: "Homepage layout", gallery: "Customer photos" };
 const S = {
-  products: { add: 1, del: 0, f: { name: "text", slug: "text", category: "category", description: "text", price: "money", image_url: "image", options: "json", production_days: "number", featured: "bool", published: "bool" } },
   categories: { add: 1, del: 1, f: { name: "text", image_url: "image", active: "bool" } },
   shipping: { t: "cities", add: 1, del: 1, f: { name: "text", fee: "money", active: "bool" } },
   coupons: { add: 1, del: 1, f: { code: "text", percent: "number", expires: "date", active: "bool" } },
-  payments: { t: "orders", f: { payment: ["Pending", "Processing", "Advance paid", "Paid", "Failed", "Refunded", "Partially refunded"], payment_ref: "text" }, show: ["number", "name", "total"] },
   customers: { t: "profiles", f: { full_name: "text", phone: "text" }, show: ["email"] },
   reviews: { del: 1, f: { approved: "bool" }, show: ["author", "rating", "body"] },
   banners: { add: 1, del: 1, f: { title: "text", image_url: "image", link: "text", starts: "date", ends: "date", active: "bool" } },
   sections: { t: "homepage_sections", add: 1, del: 1, f: { kind: ["headline", "banners", "categories", "featured", "new", "products", "gallery", "text"], title: "text", body: "text", position: "number", visible: "bool" } },
-  subscribers: { add: 1, f: { email: "text", active: "bool" } },
   gallery: { add: 1, del: 1, f: { image_url: "image", caption: "text", position: "number", visible: "bool" } },
   bouquet: { t: "bouquet_parts", add: 1, del: 1, f: { name: "text", kind: ["Flower", "Wrapping"], price: "money", image_url: "image", active: "bool" } },
-  content: { t: "settings", add: 1, del: 1, f: { key: "text", value: "text" } },
 };
 export default function Section() {
   const { section } = useParams(), c = S[section], table = c?.t || section;
@@ -66,7 +63,7 @@ export default function Section() {
     {row && section === "sections" && <span className="ml-3">{i > 0 && <button type="button" className="mr-3 underline" onClick={() => move(i, -1)}>Move up</button>}{i < rows.length - 1 && <button type="button" className="underline" onClick={() => move(i, 1)}>Move down</button>}</span>}
     {row && c.del ? <button type="button" className="ml-3 underline" onClick={async () => done(await db.from(table).delete().eq("id", row.id))}>Delete</button> : null}
   </form>);
-  return (<div className="space-y-3"><h1 className="text-3xl font-black capitalize">{section}</h1><p role="status">{msg}</p>
-    {c.add && <details><summary className="cursor-pointer font-bold">Add new</summary>{card()}</details>}
+  return (<div className="space-y-3"><h1 className="text-4xl font-semibold capitalize">{TITLE[section] || section}</h1><p role="status">{msg}</p>
+    {c.add && <details><summary className="btn inline-block cursor-pointer list-none">+ Add new</summary>{card()}</details>}
     {!rows.length && <p>Nothing here yet.</p>}<div className="grid gap-3">{rows.map(card)}</div></div>);
 }

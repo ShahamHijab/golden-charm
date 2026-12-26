@@ -17,8 +17,8 @@ export default function Login() {
     const { error } = await db.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + "/account" } });
     if (error) setMsg(error.message);
   }
-  return (<form onSubmit={go} className="mx-auto max-w-sm space-y-3 rounded-[2rem] bg-card p-6 shadow-xl">
-    <h1 className="text-3xl font-black">{{ in: "Sign in", up: "Create account", reset: "Reset password" }[mode]}</h1>
+  return (<form onSubmit={go} className="mx-auto max-w-sm space-y-3 rounded-2xl border border-pink/25 bg-card p-6 shadow-xl shadow-pink/10">
+    <h1 className="text-3xl font-semibold">{{ in: "Sign in", up: "Create account", reset: "Reset password" }[mode]}</h1>
     {mode !== "reset" && <div className="space-y-2">
       {[["google", "Google"], ["facebook", "Facebook"]].map(([id, name]) => <button type="button" key={id} className="field font-semibold" onClick={() => social(id)}>Continue with {name}</button>)}
       <p className="text-center">or use your email</p></div>}

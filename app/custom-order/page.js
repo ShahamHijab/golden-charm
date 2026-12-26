@@ -33,9 +33,9 @@ export default function Custom() {
     setFound({ ...found, status: accept ? "Accepted" : "Declined", order: num });
     if (num) { notify({ order: num }); setPaid(num); }
   }
-  const box = "space-y-3 rounded-[2rem] bg-card p-6 shadow-xl";
+  const box = "space-y-3 rounded-2xl border border-pink/25 bg-card p-6 shadow-xl shadow-pink/10";
   return (<div className="grid items-start gap-6 md:grid-cols-2">
-    <form onSubmit={send} className={box}><h1 className="text-3xl font-extrabold">Request a custom creation</h1>
+    <form onSubmit={send} className={box}><h1 className="text-3xl font-semibold">Request a custom creation</h1>
       <input className="field" name="name" placeholder="Name" required /><input className="field" name="email" type="email" placeholder="Email" required />
       <input className="field" name="phone" placeholder="Phone, 03XXXXXXXXX" pattern="03[0-9]{9}" required />
       <textarea className="field" name="description" placeholder="What should we make?" maxLength={2000} required />
@@ -44,7 +44,7 @@ export default function Custom() {
       <label className="block">Reference images (up to 3, 5 MB each)<input type="file" name="files" multiple accept="image/png,image/jpeg,image/webp" /></label>
       <button className="btn" disabled={busy}>Send request</button><p role="status" className="font-semibold">{msg}</p></form>
     <div className="space-y-4">
-      <form onSubmit={check} className={box}><h2 className="text-2xl font-extrabold">See your quote</h2><input className="field" name="code" placeholder="Request code" required /><input className="field" name="phone" placeholder="Phone" required /><button className="btn">Check request</button></form>
+      <form onSubmit={check} className={box}><h2 className="text-2xl font-semibold">See your quote</h2><input className="field" name="code" placeholder="Request code" required /><input className="field" name="phone" placeholder="Phone" required /><button className="btn">Check request</button></form>
       {found === null && <p>No request matches those details.</p>}
       {found && <div className={box}><p>Status: {found.status}</p>
         {found.status === "Quoted" && <form className="space-y-2"><p className="text-xl font-bold">{rs(found.quote)} plus delivery, ready in {found.days} days</p>

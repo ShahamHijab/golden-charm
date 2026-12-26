@@ -13,7 +13,7 @@ export default function Requests() {
     if (error) return setMsg(error.message);
     setMsg(await notify({ request: r.code })); load();
   }
-  return (<div className="space-y-3"><h1 className="text-3xl font-extrabold">Custom requests</h1><p role="status">{msg}</p>{!rows.length && <p>No requests yet.</p>}
+  return (<div className="space-y-3"><h1 className="text-3xl font-semibold">Custom requests</h1><p role="status">{msg}</p>{!rows.length && <p>No requests yet.</p>}
     {rows.map((r) => (<div key={r.id} className="space-y-2 rounded-3xl border border-plum/10 bg-card p-4">
       <p className="font-bold">{r.code}, {r.status}{r.order_number && `, order ${r.order_number}`}</p><p>{r.name}, {r.phone}, {r.email}</p><p>{r.description}</p>
       <p>Quantity {r.quantity}. Colours: {r.colours || "any"}. Budget: {r.budget || "not given"}. Needed by: {r.needed_by || "no date"}</p>

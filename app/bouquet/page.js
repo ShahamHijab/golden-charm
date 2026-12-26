@@ -17,7 +17,7 @@ export default function Bouquet() {
     const opts = parts.filter((p) => pick[p.id]).map((p) => `${pick[p.id]} x ${p.name}`);
     setCart([...getCart(), { name: "Custom bouquet", bouquet: pick, unit, qty: 1, opts }]); router.push("/cart");
   }
-  return (<div className="grid items-start gap-6 md:grid-cols-2"><div className="sticky top-20 z-10 md:top-24"><Preview flowers={seq.map((s) => ({ ...byId[s.id], key: s.key }))} wrap={byId[wrapId]} /></div><div className="space-y-3"><h1 className="text-4xl font-extrabold">Build your bouquet</h1>
+  return (<div className="grid items-start gap-6 md:grid-cols-2"><div className="sticky top-20 z-10 md:top-24"><Preview flowers={seq.map((s) => ({ ...byId[s.id], key: s.key }))} wrap={byId[wrapId]} /></div><div className="space-y-3"><h1 className="text-4xl font-semibold">Build your bouquet</h1>
     {!flowers.length && <p>No flowers are available to choose yet.</p>}
     {flowers.map((p) => (<div key={p.id} className="flex items-center justify-between gap-3 rounded-3xl bg-card p-3 shadow-sm"><span className="flex items-center gap-2">{p.image_url && <img src={img(p.image_url, 100)} alt="" className="h-12 w-12 object-contain" />}{p.name}, {rs(p.price)} each</span>
       <span className="flex items-center gap-3"><button className="btn" aria-label={`Remove ${p.name}`} onClick={() => less(p.id)}>−</button><b>{pick[p.id] || 0}</b><button className="btn" aria-label={`Add ${p.name}`} onClick={() => more(p.id)}>+</button></span></div>))}

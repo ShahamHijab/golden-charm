@@ -11,7 +11,7 @@ export default function Settings() {
     const { error } = await db.from("settings").upsert(rows, { onConflict: "key" });
     clearSettings(); setMsg(error?.message || "Saved");
   }
-  return (<form onSubmit={save} className="max-w-md space-y-2"><h1 className="text-3xl font-black">Store settings</h1>
+  return (<form onSubmit={save} className="max-w-md space-y-2"><h1 className="text-3xl font-semibold">Store settings</h1>
     {KEYS.map((k) => <label key={k} className="block">{k.replace("_", " ")}<input className="field" name={k} defaultValue={s[k] || ""} key={s[k]} /></label>)}
     <button className="btn">Save settings</button> <span role="status">{msg}</span></form>);
 }

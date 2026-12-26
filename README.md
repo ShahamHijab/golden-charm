@@ -6,7 +6,7 @@
 5. In Supabase Auth URL settings, set the site URL and allow `/account` as a redirect. Keep email sign-ups and confirmation on.
 6. Sign up at /login, then make yourself owner in the SQL editor:
    `update profiles set role='admin' where email='you@example.com';`
-   Admin console: /admin (sign in there)
+   Sign in at /login and the owner account opens the admin console.
 
 Run schema.sql on an empty database (reset the old one if you ran the earlier version).
 Content keys used by the homepage: `headline`, `announcement`.
@@ -26,9 +26,9 @@ In Supabase URL configuration, allow `http://localhost:3000/account` and your li
 
 ## Email
 1. Run `supabase/004_email.sql`.
-2. Create a Resend account, verify your domain and add an API key.
-3. Fill `SUPABASE_SERVICE_ROLE_KEY` (server only, never share it), `RESEND_API_KEY`, `EMAIL_FROM` and `SITE_URL`.
-4. Sign-up and password emails come from Supabase: set Resend as its custom SMTP provider.
+2. Turn on 2-Step Verification for the Gmail account, then create an App Password.
+3. Fill `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `SUPABASE_SERVICE_ROLE_KEY` (server only) and `SITE_URL`.
+4. For sign-up and password emails, set Supabase custom SMTP: smtp.gmail.com, port 465, same user and App Password.
 
 A launch email goes out once, when a new product is first saved as published.
 
@@ -46,6 +46,9 @@ Run `supabase/008_bouquet_images.sql`. Upload bouquet images as transparent PNG 
 Run `supabase/009_indexes.sql` to speed up common lookups.
 
 Run `supabase/010_brand.sql` last.
+
+## Inventory
+Run `supabase/011_inventory.sql`, then open Admin > Inventory.
 
 ## Not built yet
 Online payment gateways, WhatsApp notifications,

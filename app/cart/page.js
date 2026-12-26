@@ -17,7 +17,7 @@ export default function Cart() {
     notify({ order: data.number }); if (method === "transfer" || data.advance) setPay({ number: data.number, phone: f.phone, amount: data.advance || data.total }); setCart([]); set([]); setMsg(`Order ${data.number} received. Total ${rs(data.total)}, ${method === "cod" ? (data.advance ? `this order needs an advance of ${rs(data.advance)} by transfer below, and the rest on delivery` : "pay cash on delivery") : "pay by transfer below"}. Save this number to track it.`);
   }
   return (<div className="max-w-xl space-y-3">
-    <h1 className="text-3xl font-black">Your cart</h1>
+    <h1 className="text-3xl font-semibold">Your cart</h1>
     {msg && <p role="status" className="rounded-3xl border border-plum/10 bg-card shadow-sm p-3 font-semibold">{msg}</p>}
     {pay && <Pay {...pay} />}
     {!cart.length ? <p>Your cart is empty.</p> : <>

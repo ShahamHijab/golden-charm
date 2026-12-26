@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
-const COLORS = ["#e8337f", "#ffb21f", "#7b4ce0", "#1ea7b8"];
+const COLORS = ["#c9963a", "#b0567f", "#7d62b8", "#d98a8a"];
 // an original pipe-cleaner bloom; tap to twist it into another colour
 export default function Flower() {
   const [n, setN] = useState(0), color = COLORS[n % COLORS.length];
-  return (<button onClick={() => setN(n + 1)} aria-label="Change flower colour" className="mx-auto w-52 hover:scale-105 md:w-80">
+  return (<button onClick={() => setN(n + 1)} aria-label="Change flower colour" className="mx-auto w-52 hover:scale-105 md:w-56">
     <svg viewBox="0 0 200 260" fill="none" strokeLinecap="round">
       <path d="M100 170C96 195 110 215 100 250M101 205q35-35 55-20q-20 35-55 20" stroke="#2f9e63" strokeWidth="10" strokeDasharray="1 4" />
       <g style={{ transform: `rotate(${n * 60}deg)`, transformOrigin: "100px 90px", transition: "transform .7s" }}>

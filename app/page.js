@@ -7,9 +7,9 @@ import { img } from "../lib/img";
 import Flower from "../components/flower";
 import { useSettings } from "../components/info";
 function Grid({ list }) {
-  return (<div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">{list.map((p) => (<Link key={p.id} href={`/product/${p.slug}`} className="relative block"><Heart id={p.id} className="absolute right-2 top-2 z-10" />
+  return (<div className="flex flex-wrap justify-center gap-4 md:gap-6">{list.map((p) => (<Link key={p.id} href={`/product/${p.slug}`} className="relative block w-[calc(50%-0.5rem)] sm:w-56 lg:w-64"><Heart id={p.id} className="absolute right-2 top-2 z-10" />
     <div className="zoom aspect-square">{p.image_url && <img src={img(p.image_url, 500)} loading="lazy" decoding="async" alt={p.name} className="h-full w-full object-cover" />}</div>
-    <h3 className="mt-2 font-bold">{p.name}</h3><p>{rs(p.price)}</p></Link>))}</div>);
+    <h3 className="mt-3 text-center text-xl font-semibold">{p.name}</h3><p className="text-center text-pink">{rs(p.price)}</p></Link>))}</div>);
 }
 export default function Home() {
   const [d, setD] = useState(), [q, setQ] = useState(""), [cat, setCat] = useState(""), s = useSettings();
@@ -24,14 +24,17 @@ export default function Home() {
   const [sections, products, banners, cats, photos] = d, today = new Date().toISOString().slice(0, 10);
   const shown = products.filter((p) => (!cat || p.category === cat) && p.name.toLowerCase().includes(q.toLowerCase()));
   const body = {
-    headline: () => <div className="grid items-center gap-6 rounded-[2.5rem] bg-pink/10 p-6 md:grid-cols-[1.3fr_1fr] md:p-12"><div className="space-y-5">
-      <p className="font-display text-2xl font-extrabold text-pink md:text-3xl">Golden Charm <span className="text-plum">by Shaham</span></p>
-      <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-7xl">{s.headline || "Flowers that never wilt, twisted by hand."}</h1>
-      <p className="text-lg">Made to order and delivered across our supported cities in Pakistan.</p>
-      <button className="btn" onClick={() => document.getElementById("all")?.scrollIntoView({ behavior: "smooth" })}>Shop creations</button>
-      {s.announcement && <p><span className="inline-block rounded-full bg-sun px-5 py-2 font-semibold text-black">{s.announcement}</span></p>}</div><Flower /></div>,
+    headline: () => <div className="relative py-6 text-center md:py-12">
+      {[[6,12],[18,70],[30,4],[72,8],[84,62],[94,22],[10,44],[64,84]].map(([x, y], i) => <span key={i} aria-hidden="true" className="spark text-xl" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.45}s` }}>✦</span>)}
+      <p className="gild font-display text-5xl font-bold md:text-7xl">Golden Charm</p>
+      <p className="mt-1 font-display text-xl italic md:text-2xl">by Shaham</p>
+      <div className="stem mx-auto my-6 max-w-xs" />
+      <h1 className="mx-auto max-w-2xl text-3xl font-medium leading-tight md:text-5xl">{s.headline || "Flowers that never wilt, twisted by hand."}</h1>
+      <div className="mx-auto mt-8 flex max-w-xs justify-center rounded-t-full border border-pink/30 bg-gradient-to-b from-sun/25 to-transparent px-6 pt-10"><Flower /></div>
+      <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-3"><button className="btn" onClick={() => document.getElementById("all")?.scrollIntoView()}>Shop the collection</button><Link href="/bouquet" className="rounded-full border border-pink/50 px-7 py-2.5 font-medium hover:bg-sun/20">Build a bouquet</Link></div>
+      {s.announcement && <p className="mx-auto mt-6 w-fit rounded-full border border-pink/40 bg-sun/20 px-5 py-2">{s.announcement}</p>}</div>,
     banners: () => banners.filter((b) => (!b.starts || b.starts <= today) && (!b.ends || b.ends >= today)).map((b) => <a key={b.id} href={/^(\/|https:)/.test(b.link || "") ? b.link : "#"} className="mb-3 block">{b.image_url && <img src={img(b.image_url, 1200)} alt="" className="w-full rounded-3xl" />}<b>{b.title}</b></a>),
-    categories: () => <div className="flex flex-wrap gap-2">{["", ...cats.map((c) => c.name)].map((c) => <button key={c} aria-pressed={cat === c} className="rounded-full border border-plum px-4 py-1 aria-pressed:bg-plum aria-pressed:text-petal" onClick={() => setCat(c)}>{c || "All"}</button>)}</div>,
+    categories: () => <div className="flex flex-wrap justify-center gap-2">{["", ...cats.map((c) => c.name)].map((c) => <button key={c} aria-pressed={cat === c} className="rounded-full border border-pink/40 px-5 py-1 aria-pressed:bg-plum aria-pressed:text-petal" onClick={() => setCat(c)}>{c || "All"}</button>)}</div>,
     featured: () => <Grid list={products.filter((p) => p.featured)} />,
     new: () => <Grid list={products.slice(0, 3)} />,
     products: () => <><input className="field mb-3" placeholder="Search creations" value={q} onChange={(e) => setQ(e.target.value)} />{shown.length ? <Grid list={shown} /> : <p>No creations match yet.</p>}</>,
@@ -39,5 +42,5 @@ export default function Home() {
     text: () => null,
   };
   const empty = { gallery: !photos.length, featured: !products.some((p) => p.featured), banners: !banners.length };
-  return sections.filter((x) => !empty[x.kind]).map((x) => (<section key={x.id} id={x.kind === "products" ? "all" : undefined} className="mb-14 scroll-mt-24">{x.title && <h2 className="mb-3 text-3xl font-extrabold">{x.title}</h2>}{x.body && <p className="mb-3">{x.body}</p>}{body[x.kind]?.()}</section>));
+  return sections.filter((x) => !empty[x.kind]).map((x) => (<section key={x.id} id={x.kind === "products" ? "all" : undefined} className="mb-14 scroll-mt-24">{x.title && <h2 className="mb-6 text-center text-4xl">{x.title}<span className="mt-1 block text-sm text-pink" aria-hidden="true">✦</span></h2>}{x.body && <p className="mb-3">{x.body}</p>}{body[x.kind]?.()}</section>));
 }
