@@ -56,3 +56,5 @@ multiple images per product, rate limiting and Cloudflare deployment.
 
 Run `supabase/012_product_images.sql` to allow several photos per product.
 Run `supabase/013_bouquets.sql` for the new bouquet builder.
+Then run `supabase/014_bouquet_extras.sql` for bouquet sizes and extras.
+Then run `supabase/015_flower_size.sql` for big and small flowers.

@@ -5,7 +5,7 @@ import { db, rs } from "../../../lib/store";
 import { upload } from "../../../lib/upload";
 import { notify } from "../../../lib/notify";
 import { img } from "../../../lib/img";
-const BLANK = { name: "", price: "", category: "", description: "", image_url: "", images: [], options: [], featured: false, published: true };
+const BLANK = { name: "", price: "", stem_price: 250, flower_size: "big", category: "", description: "", image_url: "", images: [], options: [], featured: false, published: true };
 // cuts away the see-through margin so every stem sits at the same point in the bouquet
 async function trimEmpty(file) {
   const bmp = await createImageBitmap(file), c = document.createElement("canvas");
@@ -25,7 +25,7 @@ export default function Products() {
   const open = (x) => { setP(x); setCrop(-1); setStem(); setPhotos((x?.images?.length ? x.images : x?.image_url ? [x.image_url] : []).map((u) => ({ src: u, view: u }))); setMsg(""); scrollTo(0, 0); };
   useEffect(() => { load(); db.from("categories").select("name").then(({ data }) => setCats((data || []).map((c) => c.name))); if (location.search === "?new") open(BLANK); }, []);
   const set = (k, v) => setP({ ...p, [k]: v });
-  const edit = (x) => open({ ...x, price: x.price / 100, options: x.options.map((o) => ({ label: o.label, price: o.price / 100 })) });
+  const edit = (x) => open({ ...x, price: x.price / 100, stem_price: (x.stem_price ?? 25000) / 100, options: x.options.map((o) => ({ label: o.label, price: o.price / 100 })) });
   const add = (files) => setPhotos((list) => [...list, ...files.map((f) => { const u = URL.createObjectURL(f); return { src: u, view: u, file: f }; })].slice(0, 8));
   const change = (i, x) => setPhotos(photos.map((o, n) => n === i ? { ...o, ...x } : o));
   async function save(e) {
@@ -34,7 +34,7 @@ export default function Products() {
       const { id, created_at, announced_at, slug, ...rest } = p;
       const images = [];
       for (const x of photos) images.push(x.file ? await upload(x.file) : x.view);
-      const row = { ...rest, stem_url: stem ? await upload(stem) : p.stem_url || null, images, image_url: images[0] || "", price: Math.round(p.price * 100),
+      const row = { ...rest, stem_url: stem ? await upload(stem) : p.stem_url || null, images, image_url: images[0] || "", price: Math.round(p.price * 100), stem_price: Math.round(p.stem_price * 100),
         options: p.options.filter((o) => o.label.trim()).map((o) => ({ label: o.label.trim(), price: Math.round(o.price * 100) })) };
       const newSlug = slug || p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString(36);
       const { error } = await (id ? db.from("products").update(row).eq("id", id) : db.from("products").insert({ ...row, slug: newSlug }));
@@ -64,7 +64,9 @@ export default function Products() {
         {field("price", "Price (Rs.)", { type: "number", min: 0, required: true })}
         <label className="block text-sm">Category<select className="field" required value={p.category} onChange={(e) => set("category", e.target.value)}><option value="">Choose one</option>{cats.map((c) => <option key={c}>{c}</option>)}</select></label>
         {p.category === "Flowers" && <div className="space-y-2 rounded-2xl border border-pink/30 p-3 text-sm">
-          <p>Bouquet builder image: PNG with the background removed, stem included and pointing straight down.</p>
+          {field("stem_price", "Price per flower in a bouquet (Rs.)", { type: "number", min: 0, required: true })}
+          <label className="block">Flower type in bouquet builder<select className="field" value={p.flower_size || "big"} onChange={(e) => set("flower_size", e.target.value)}><option value="big">Big flower</option><option value="small">Small flower</option></select></label>
+          <p>Bouquet builder image: the flower head only, PNG with the background removed. The stem is drawn for you.</p>
           {(stem || p.stem_url) && <img src={stem ? URL.createObjectURL(stem) : p.stem_url} alt="Bouquet builder flower" className="h-40" />}
           <input type="file" accept="image/png,image/webp" onChange={async (e) => { const f = e.target.files[0]; if (f) setStem(await trimEmpty(f)); }} />
           {(stem || p.stem_url) && <button type="button" className="underline" onClick={() => { setStem(); set("stem_url", null); }}>Remove from builder</button>}
