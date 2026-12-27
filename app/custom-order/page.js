@@ -4,8 +4,10 @@ import { db, rs } from "../../lib/store";
 import { uploadPrivate } from "../../lib/private";
 import { notify } from "../../lib/notify";
 import Pay from "../../components/pay";
+import { useSettings } from "../../components/info";
+import { colorList } from "../../lib/colors";
 export default function Custom() {
-  const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [found, setFound] = useState(), [cities, setCities] = useState([]), [paid, setPaid] = useState();
+  const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [found, setFound] = useState(), [cities, setCities] = useState([]), [paid, setPaid] = useState(), colors = colorList(useSettings().custom_colors);
   useEffect(() => { db.from("cities").select("*").eq("active", true).then(({ data }) => setCities(data || [])); }, []);
   const data = (e) => { e.preventDefault(); return new FormData(e.target); };
   async function send(e) {
@@ -39,7 +41,7 @@ export default function Custom() {
       <input className="field" name="name" placeholder="Name" required /><input className="field" name="email" type="email" placeholder="Email" required />
       <input className="field" name="phone" placeholder="Phone, 03XXXXXXXXX" pattern="03[0-9]{9}" required />
       <textarea className="field" name="description" placeholder="What should we make?" maxLength={2000} required />
-      <input className="field" name="colours" placeholder="Preferred colours" /><input className="field" name="quantity" type="number" min="1" max="100" defaultValue="1" required />
+      <select className="field" name="colours" aria-label="Preferred colour" defaultValue=""><option value="">Preferred colour</option>{colors.map((c) => <option key={c} value={c}>{c}</option>)}</select><input className="field" name="quantity" type="number" min="1" max="100" defaultValue="1" required />
       <input className="field" name="budget" placeholder="Budget range in Rs." /><label className="block">Needed by<input className="field" name="needed_by" type="date" /></label>
       <label className="block">Reference images (up to 3, 5 MB each)<input type="file" name="files" multiple accept="image/png,image/jpeg,image/webp" /></label>
       <button className="btn" disabled={busy}>Send request</button><p role="status" className="font-semibold">{msg}</p></form>
