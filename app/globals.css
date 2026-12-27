@@ -1,25 +1,23 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap");
 @tailwind base; @tailwind components; @tailwind utilities;
-:root{--ink:45 30 58;--bg:251 247 240;--card:255 253 249;--pink:134 96 28;--leaf:56 100 76;--sun:232 199 122;--on:255 252 244;color-scheme:light}
-:root[data-theme="dark"]{--ink:244 238 251;--bg:17 12 34;--card:30 22 54;--pink:233 198 118;--leaf:146 205 172;--on:32 20 44;color-scheme:dark}
-body{@apply bg-petal text-plum font-sans antialiased transition-colors;background-image:radial-gradient(60rem 35rem at 85% -5%,rgb(var(--sun)/.22),transparent),radial-gradient(50rem 35rem at -10% 25%,rgb(150 100 200/.13),transparent);background-repeat:no-repeat}
+:root{--ink:58 18 46;--bg:253 242 243;--card:255 255 255;--pink:173 31 88;--leaf:38 110 76;--sun:244 178 62;--on:255 255 255;color-scheme:light}
+:root[data-theme="dark"]{--ink:252 232 240;--bg:30 10 27;--card:49 20 43;--pink:255 133 174;--leaf:134 212 164;--on:48 8 30;color-scheme:dark}
+body{@apply bg-petal text-plum font-sans antialiased leading-relaxed transition-colors}
 h1,h2,h3{@apply font-display tracking-tight}
 main h2{@apply font-semibold}
 a,button,summary{@apply transition}
 :focus-visible{outline:3px solid rgb(var(--pink));outline-offset:2px}
-.stem{height:1px;background:linear-gradient(90deg,transparent,rgb(var(--pink)),rgb(var(--sun)),rgb(var(--pink)),transparent)}
-.gild{background:linear-gradient(100deg,#8a6420 20%,#d9ad52 45%,#8a6420 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
-:root[data-theme="dark"] .gild{background-image:linear-gradient(100deg,#d9ad52 20%,#fff1c4 45%,#d9ad52 70%)}
-@keyframes shine{to{background-position:-220% 0}}
-.spark{position:absolute;color:rgb(var(--pink));animation:twinkle 3.5s ease-in-out infinite;pointer-events:none}
-@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.9;transform:scale(1) rotate(20deg)}}
+main h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:2.75rem;line-height:1.2;letter-spacing:0}
+.gild{color:rgb(var(--pink))}
 @layer components{
-.btn{@apply rounded-full bg-pink px-7 py-2.5 font-medium tracking-wide shadow-md shadow-pink/25 ring-1 ring-sun/60 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sun/50 active:translate-y-0 disabled:opacity-50;color:rgb(var(--on))}
-.field{@apply w-full rounded-xl border border-pink/25 bg-card px-4 py-2.5 focus:border-pink}
-.zoom{@apply overflow-hidden rounded-t-full rounded-b-2xl border border-pink/30 bg-sun/15 p-1.5}
-.zoom>img{@apply block w-full object-cover rounded-t-full rounded-b-xl;aspect-ratio:3/4}
+.btn{@apply inline-block rounded-full bg-pink px-7 py-3 font-semibold disabled:opacity-50;color:rgb(var(--on));box-shadow:0 4px 0 rgb(var(--ink)/.25)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 rgb(var(--ink)/.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(var(--ink)/.25)}
+.field{@apply w-full rounded-2xl border-2 border-plum/10 bg-card px-4 py-3 focus:border-pink}
+.zoom{@apply overflow-hidden bg-pink/10;border-radius:42% 1.25rem/30% 1.25rem}
+.zoom>img{@apply block w-full object-cover transition duration-500;aspect-ratio:3/4}
 .zoom:empty{aspect-ratio:3/4}
-.zoom>img{@apply transition duration-500}
+a:hover>.zoom>img{transform:scale(1.05)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 main select,main input[type=number],main input[type=date]{@apply rounded-xl border border-plum/20 bg-card px-3 py-2}
@@ -34,3 +32,32 @@ main>*{animation:rise .35s ease-out both}
 @keyframes rise{from{opacity:0;translate:0 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main>*{animation:none}}
 @media(prefers-reduced-motion:reduce){.gild,.spark{animation:none}}
+
+main label:has(>input[type=radio]),main label:has(>input[type=checkbox]){@apply flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-plum/10 bg-card px-4 py-3}
+main label:has(>input:checked){@apply border-pink bg-pink/10}
+input[type=radio]{accent-color:rgb(var(--pink))}
+main table{@apply w-full} main th{@apply bg-pink/10 text-left font-semibold} main th,main td{@apply px-3 py-2}
+main tbody tr:hover{@apply bg-pink/5}
+details>summary{cursor:pointer}
+
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky span{position:absolute;color:rgb(var(--sun));text-shadow:0 0 8px rgb(var(--sun));animation:twinkle 3s ease-in-out infinite both}
+.sky span:nth-child(3n){color:rgb(var(--pink))}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.4) rotate(0)}50%{opacity:.85;transform:scale(1.1) rotate(45deg)}}
+.burst{position:fixed;z-index:60;pointer-events:none;color:rgb(var(--sun));animation:burst .7s ease-out forwards}
+@keyframes burst{from{translate:-50% -50%}to{translate:calc(var(--x) - 50%) calc(var(--y) - 50%);opacity:0;scale:.3}}
+main>*,main section>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;translate:0 28px}}
+@supports (animation-timeline:view()){main section>*{animation-timeline:view();animation-range:entry 0% entry 45%}}
+.card{transition:translate .35s cubic-bezier(.3,1.6,.5,1)}
+.card:hover{translate:0 -10px}
+.card>.zoom{transition:box-shadow .35s}
+.card:hover>.zoom{box-shadow:0 18px 35px -12px rgb(var(--pink)/.55)}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px;rotate:3deg}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;translate:-110% 0;background:linear-gradient(105deg,transparent 30%,rgb(255 255 255/.45),transparent 70%);transition:translate .6s}
+.btn:hover::after{translate:110% 0}
+nav a:hover{translate:0 -2px}
+.field:focus{box-shadow:0 0 0 5px rgb(var(--pink)/.15)}
+@media(prefers-reduced-motion:reduce){main>*,main section>*,.sky span,.float{animation:none}.burst{display:none}}

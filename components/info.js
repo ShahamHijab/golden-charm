@@ -35,6 +35,6 @@ export function Message() {
 export function Footer() {
   const s = useSettings();
   if (usePathname().startsWith("/admin")) return null;
-  return (<footer className="mx-auto max-w-6xl space-y-2 p-4 pb-24 pt-10 text-center text-sm"><div className="stem mb-3" /><Newsletter /><p>{s.footer}</p>{s.return_policy && <details><summary>Return policy</summary>{s.return_policy}</details>}<p>{s.email} {s.phone}</p>
+  return (<footer className="mx-auto max-w-6xl space-y-2 p-4 pb-24 pt-10 text-center text-sm"><Newsletter /><p>{s.footer}</p>{s.return_policy && <details><summary>Return policy</summary>{s.return_policy}</details>}<p>{s.email} {s.phone}</p>
     {["instagram", "facebook"].map((k) => s[k]?.startsWith("https://") && <a key={k} href={s[k]} className="mr-3 underline">{k}</a>)}</footer>);
 }
